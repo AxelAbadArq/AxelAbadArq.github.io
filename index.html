@@ -1023,6 +1023,12 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});
 })();
 </script>
 <style>#mesa .ctl.cvbtn button{display:none!important}html.foco-on .mg-btn{background:#fff;border-radius:999px}</style>
+<style>
+html:not(.foco-on) .f .xsal,html.xs-fuera .f .xsal{display:none!important}
+.mg-btn,.mg-btn *,.lm,.lm *,.tabs *,.sonido{outline:none!important;-webkit-tap-highlight-color:transparent}
+.mg-btn:focus,.mg-btn:focus-visible,.lm :focus,.lm :focus-visible,.tabs :focus,.tabs :focus-visible,.sonido:focus-visible{outline:none!important;box-shadow:none!important}
+</style>
+<style>.mg-op,.mg-op *,.tab,.tab *{outline:none!important;-webkit-tap-highlight-color:transparent}.mg-op:focus,.mg-op:focus-visible,.tab:focus,.tab:focus-visible{outline:none!important;box-shadow:none!important}</style>
 <script src="laminas/edificio-157.js"></script>
 <script src="laminas/nido-de-copal.js"></script>
 <script src="laminas/vinariam.js"></script>
@@ -2686,13 +2692,13 @@ requestAnimationFrame(frame);
   /* deslizar con el dedo entre las imagenes de un concepto abierto (iOS a veces no entrega los pointer events del gesto) */
   var tsx=null;
   var pim=null;
-  L.addEventListener('touchstart',function(e){
+  document.addEventListener('touchstart',function(e){
     if(e.touches.length===1)tsx={x:e.touches[0].clientX,y:e.touches[0].clientY,n:1};else{tsx=null;
       if(e.touches.length===2&&focoT&&!zoomT){var im=M.querySelector('.f.sel .im');if(im){var a=e.touches[0],b=e.touches[1];pim={el:im,d0:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),cx:(a.clientX+b.clientX)/2,cy:(a.clientY+b.clientY)/2};var r=im.getBoundingClientRect();im.style.transformOrigin=(pim.cx-r.left)+'px '+(pim.cy-r.top)+'px';im.style.transition='none';im.style.zIndex=5}}}},{capture:true,passive:true});
-  L.addEventListener('touchmove',function(e){if(pim&&e.touches.length===2){var a=e.touches[0],b=e.touches[1],k=Math.max(1,Math.min(4,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pim.d0)),mx=(a.clientX+b.clientX)/2-pim.cx,my=(a.clientY+b.clientY)/2-pim.cy;pim.el.style.transform='translate('+mx+'px,'+my+'px) scale('+k+')';e.preventDefault()}},{capture:true,passive:false});
+  document.addEventListener('touchmove',function(e){if(pim&&e.touches.length===2){var a=e.touches[0],b=e.touches[1],k=Math.max(1,Math.min(4,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pim.d0)),mx=(a.clientX+b.clientX)/2-pim.cx,my=(a.clientY+b.clientY)/2-pim.cy;pim.el.style.transform='translate('+mx+'px,'+my+'px) scale('+k+')';e.preventDefault()}},{capture:true,passive:false});
   function sueltaPim(){if(!pim)return;var el=pim.el;pim=null;el.style.transition='transform .35s cubic-bezier(.2,.8,.2,1)';el.style.transform='';setTimeout(function(){el.style.zIndex=''},360)}
-  L.addEventListener('touchcancel',function(){sueltaPim();tsx=null},{capture:true,passive:true});
-  L.addEventListener('touchend',function(e){if(pim&&e.touches.length<2){sueltaPim();tsx=null;return}if(!tsx||!focoT||zoomT)return;var t=e.changedTouches[0],dx=t.clientX-tsx.x,dy=t.clientY-tsx.y;tsx=null;
+  document.addEventListener('touchcancel',function(){sueltaPim();tsx=null},{capture:true,passive:true});
+  document.addEventListener('touchend',function(e){if(pim&&e.touches.length<2){sueltaPim();tsx=null;return}if(!tsx||!focoT||zoomT)return;var t=e.changedTouches[0],dx=t.clientX-tsx.x,dy=t.clientY-tsx.y;tsx=null;
     if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2&&performance.now()-(L._sw||0)>350){var fs=M.querySelector('.f.sel');if(fs&&fs._n){L._sw=performance.now();galeria(fs,fs._g+(dx<0?1:-1))}}},{capture:true,passive:true});
   var PZ={},pz0=0;
   L.addEventListener('pointerdown',function(e){PZ[e.pointerId]={x:e.clientX,y:e.clientY};var ks=Object.keys(PZ);if(ks.length===2){var a=PZ[ks[0]],b=PZ[ks[1]];pz0=Math.hypot(a.x-b.x,a.y-b.y)}},true);
@@ -2721,7 +2727,7 @@ requestAnimationFrame(frame);
   });
   function soltar(){
     if(!arr)return;arr=false;pt.classList.remove('agarre');ult=performance.now();
-    if(mov<=6&&L._xs&&focoT){L._xs=false;salir(true);arrancar();return}
+    if(mov<=6&&L._xs&&focoT){L._xs=false;R.classList.add('xs-fuera');setTimeout(function(){R.classList.remove('xs-fuera')},1500);salir(true);arrancar();return}
     if(mov<=6){
       if(zoomT)alejar();                                   /* con zoom: un clic aleja */
       else if(focoT){if(hitNav&&hit&&hit.classList.contains('abierto')){var gi=+hitNav.dataset.i;galeria(hit,hitNav.dataset.g?hit._g+ +hitNav.dataset.g:gi)}else if(hitLee){var fe=hit&&hit.classList.contains('sel')?hit:M.querySelector('.f.sel');if(fe){var on_=fe.classList.toggle('lee');R.classList.toggle('lee-on',on_);if(on_)abreLee(fe);else{leeT=0;arrancar()}}}else if(hitDesc){}else if(hitIm){if(L._pt!=='touch')acercar()}else salir(true)}   /* imagen: zoom; cualquier otro punto: cerrar */
