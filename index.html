@@ -1028,7 +1028,7 @@ html:not(.foco-on) .f .xsal,html.xs-fuera .f .xsal{display:none!important}
 </style>
 <style>.mg-op,.mg-op *,.tab,.tab *{outline:none!important;-webkit-tap-highlight-color:transparent}.mg-op:focus,.mg-op:focus-visible,.tab:focus,.tab:focus-visible{outline:none!important;box-shadow:none!important}</style>
 <style>*:focus,*:focus-visible{outline:none!important}a:focus,button:focus,a:focus-visible,button:focus-visible{box-shadow:none!important}.mg-op:focus,.mg-op:focus-visible{border:0!important;background:transparent!important}</style><style>@media (max-width:899px){
-.mg,.mg.on{background:rgba(214,214,212,.9)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;opacity:0;transition:opacity .75s cubic-bezier(.22,1,.36,1)!important}
+.mg,.mg.on{background:rgba(214,214,212,.9)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;opacity:0;transition:opacity 1.25s cubic-bezier(.4,0,.2,1)!important}
 .mg.on{opacity:1}
 .mg-op{opacity:0;transform:translateY(10px);filter:none!important;transition:opacity .5s ease,transform .5s ease!important;transition-delay:0s!important}
 .mg.on .mg-op{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)!important;transition-delay:calc(.18s + var(--i)*.11s)!important}
@@ -3263,7 +3263,7 @@ requestAnimationFrame(frame);
   function cerrar(fin){
     if(!abierto)return;abierto=false;
     mg.classList.remove('on');R.classList.remove('mg-on');btn.setAttribute('aria-expanded','false');
-    cierreT=setTimeout(function(){mg.hidden=true;paraTemblor();if(fin)fin()},reduce?220:950);
+    cierreT=setTimeout(function(){mg.hidden=true;paraTemblor();if(fin)fin()},reduce?220:(innerWidth<900?1300:950));
     try{document.activeElement&&document.activeElement.blur()}catch(e){}
   }
   btn.addEventListener('click',function(){abierto?cerrar():abrir()});
